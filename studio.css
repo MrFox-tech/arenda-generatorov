@@ -435,3 +435,11 @@ dialog .addons[open] summary{margin-bottom:6px}
  #editEstimate{width:100%}
 }
 
+
+.hero .scroll-cue{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;color:#fff;font-size:14px;font-weight:650;text-shadow:0 1px 5px #000,0 1px 10px #000;text-decoration:none;pointer-events:auto}
+.scroll-cue svg,.hero .scroll-cue:hover{color:var(--gold)}
+.scroll-cue:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(min-width:761px){.hero .intro{padding-bottom:max(58px,3.5vw)}.hero .scroll-cue{position:absolute;left:0;bottom:max(4px,calc(3.5vw - 56px))}}
+@media(max-width:760px){.hero .scroll-cue{margin-top:5px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.scroll-cue svg{animation:cue-down 2.4s ease-in-out infinite}}
+@keyframes cue-down{0%,45%,100%{transform:translateY(0)}22%{transform:translateY(4px)}}
