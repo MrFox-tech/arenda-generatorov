@@ -437,7 +437,7 @@ dialog .addons[open] summary{margin-bottom:6px}
 
 
 .hero .scroll-cue{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;color:#fff;font-size:14px;font-weight:650;text-shadow:0 1px 5px #000,0 1px 10px #000;text-decoration:none;pointer-events:auto}
-.scroll-cue svg,.hero .scroll-cue:hover{color:var(--gold)}
+.hero .scroll-cue:hover{color:#b4edff}
 .scroll-cue:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(min-width:761px){.hero .intro{padding-bottom:max(58px,3.5vw)}.hero .scroll-cue{position:absolute;left:50%;transform:translateX(-50%);bottom:4px}}
 @media(max-width:760px){.hero .scroll-cue{margin:5px auto 0;font-size:13px}}
@@ -447,11 +447,14 @@ dialog .addons[open] summary{margin-bottom:6px}
 @media(max-width:760px){#contacts .row{align-items:center;text-align:center}}
 
 .hero .scroll-cue{white-space:nowrap;font-weight:750;text-shadow:0 1px 3px #000,0 1px 8px #000,0 0 16px #000}
-.scroll-cue svg{filter:drop-shadow(0 1px 3px #000)}
-.scroll-cue .spark{stroke-dasharray:10 40;stroke-dashoffset:11;opacity:0}
+.scroll-cue svg{overflow:visible;filter:drop-shadow(0 0 3px #008cff) drop-shadow(0 0 6px #0051ff)}
+.scroll-cue .forks{stroke:#90eeff;stroke-width:1.15;opacity:0}
+.scroll-cue .spark{stroke-dasharray:12 60;stroke-dashoffset:13;opacity:0}
 @media(prefers-reduced-motion:no-preference){
  .scroll-cue svg{animation:bolt-drop 2.8s ease-in-out infinite}
  .scroll-cue .spark{animation:bolt-current 2.8s linear infinite}
- @keyframes bolt-drop{0%,42%,100%{transform:translateY(-1px)}18%{transform:translateY(3px);filter:drop-shadow(0 0 6px #ffc400)}}
- @keyframes bolt-current{0%{stroke-dashoffset:11;opacity:0}4%,18%{opacity:1}26%,100%{stroke-dashoffset:-36;opacity:0}}
+ .scroll-cue .forks{animation:arc-flash 2.8s linear infinite}
+ @keyframes arc-flash{0%,7%,13%,22%,100%{opacity:0}10%,16%{opacity:1}}
+ @keyframes bolt-drop{0%,42%,100%{transform:translateY(-1px)}18%{transform:translateY(3px);filter:drop-shadow(0 0 3px #62dfff) drop-shadow(0 0 9px #006aff)}}
+ @keyframes bolt-current{0%{stroke-dashoffset:11;opacity:0}4%,18%{opacity:1}26%,100%{stroke-dashoffset:-54;opacity:0}}
 }
