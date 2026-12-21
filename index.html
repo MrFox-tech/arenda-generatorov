@@ -34,7 +34,7 @@
 <link rel="preload" href="assets/venue-dark.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/oswald.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css?v=1221c"><script defer src="energy.js"></script><script defer src="app.js?v=1221b"></script></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css?v=1221d"><script defer src="energy.js"></script><script defer src="app.js?v=1221d"></script></head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 46 46"><rect width="46" height="46" rx="7" fill="#ffca16"/><path fill="#141619" d="M24 6 9 26h12l-3 14 19-23H25l5-11Z"/></svg>ГенПрокат</a>
@@ -62,7 +62,7 @@
 <h1>Аренда <br>генераторов</h1>
 <p>Подберём дизельную станцию <b>от 4 до 440 кВт</b> для мероприятия, стройки или резерва. Доставим, подключим и проверим под нагрузкой.</p>
 <div class="actions"><a href="#catalog" class="btn yellow">Выбрать генератор <i data-icon="arrow"></i></a><button class="btn light" data-calc><i data-icon="calc"></i>Рассчитать цену</button></div>
-<a class="scroll-cue" href="#catalog"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v15m-6-6 6 6 6-6"/></svg>Листайте вниз</a>
+<a class="scroll-cue" href="#catalog"><svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><path fill="currentColor" d="M11 1H18L12 11H19L4 27L8 16H1Z"/><path class="spark" fill="none" stroke="#fff9cd" stroke-width="2.4" stroke-linecap="round" d="M14 3L6 13.5H14L6 24"/></svg>Листайте вниз</a>
 </div></section>
 <div class="wrap perks">
 <div><i data-icon="truck"></i><div>Доставка за 24 часа<small>По Москве и области</small></div></div>
@@ -216,7 +216,12 @@
 <details><summary>Что сообщить для расчёта цены?</summary>Достаточно адреса, даты, времени запуска и перечня техники. Если мощность известна, выберите станцию <a href="#catalog" aria-label="в каталоге">в каталоге</a> и добавьте нужные услуги.</details></div>
 </section>
 </main>
-<footer id="contacts"><div class="wrap block"><h2>Обсудим вашу площадку?</h2><p class="contact-note">Назовите адрес, даты и оборудование. Поможем выбрать мощность и уточним стоимость аренды.</p><div class="row"><div><a href="tel:+74950326750">+7 (495) 032-67-50</a><small>Ежедневно с 9:00 до 20:00</small></div><button class="btn dark" data-order>Оставить заявку <i data-icon="up"></i></button></div></div></footer>
+<footer id="contacts"><div class="wrap block">
+<h2>Не знаете, какой генератор выбрать?</h2>
+<p class="contact-note">Расскажите, что нужно подключить. Подберём мощность и рассчитаем стоимость аренды с доставкой.</p>
+<div class="row"><button class="btn dark" data-calc data-sizing>Получить расчёт <i data-icon="arrow"></i></button>
+<div><a href="tel:+74950326750">+7 (495) 032-67-50</a><small>Ежедневно с 9:00 до 20:00</small></div></div>
+</div></footer>
 <dialog><button class="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
 </body></html>
 

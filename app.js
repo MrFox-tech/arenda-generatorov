@@ -330,5 +330,8 @@ function order(quote='',back){
  }
 }
 dialog.onclose=()=>{content.oninput=null;content.replaceChildren()}
-document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>calculator())
+document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{
+ calculator()
+ if(b.hasAttribute('data-sizing'))$('#helper').open=true
+})
 document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>order())
