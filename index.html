@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/bolt.svg" type="image/svg+xml"><title>Аренда генераторов в Москве и области — ДГУ 4–440 кВт</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Аренда дизельных генераторов от 4 до 440 кВт в Москве и области. Для стройки, мероприятий и резервного питания. Подберите ДГУ и рассчитайте цену с доставкой.">
+<link rel="canonical" href="https://arenda-generatorov.ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Аренда генераторов в Москве и области — ДГУ 4–440 кВт">
+<meta property="og:description" content="Аренда дизельных генераторов от 4 до 440 кВт в Москве и области. Для стройки, мероприятий и резервного питания. Подберите ДГУ и рассчитайте цену с доставкой.">
+<meta property="og:url" content="https://mrfox-tech.github.io/arenda-generatorov/">
+<meta property="og:image" content="https://mrfox-tech.github.io/arenda-generatorov/assets/venue-wide.webp">
+<meta property="og:image:alt" content="Дизельный генератор у сцены ночного фестиваля">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Аренда дизельных генераторов в Москве и Московской области",
+  "url": "https://arenda-generatorov.ru/",
+  "description": "Аренда дизельных генераторов для мероприятий, стройки и резервного питания. Подбор мощности, доставка, монтаж и проверка под нагрузкой.",
+  "areaServed": [
+    "Москва",
+    "Московская область"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "Арт Актив",
+    "telephone": "+74950326750"
+  }
+}
+</script>
+<noscript><style>button,.search,#filters,.card i{display:none!important}.powered{opacity:1!important}</style></noscript>
+<link rel="preload" href="assets/venue-dark.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/oswald.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script defer src="energy.js"></script><script defer src="app.js"></script></head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 46 46"><rect width="46" height="46" rx="7" fill="#ffca16"/><path fill="#141619" d="M24 6 9 26h12l-3 14 19-23H25l5-11Z"/></svg>ГенПрокат</a>
+<nav><a href="#catalog">Генераторы</a><a href="#selection">Подбор мощности</a><a href="#service">Доставка</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+74950326750">+7 (495) 032-67-50</a>
+<button class="btn dark" data-order>Оставить заявку <i data-icon="up"></i></button>
+<button id="menu" aria-label="Меню" aria-expanded="false"><i data-icon="menu"></i></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="festival-art">
+<div class="exposure">
+<img class="unpowered" src="assets/venue-dark.webp" width="1944" height="809" fetchpriority="high" alt="Генератор «ГенПрокат» подключён двумя кабелями к фестивальной сцене">
+<img class="lamps" src="assets/venue-off.webp" width="1944" height="809" alt="" aria-hidden="true">
+<img class="powered" src="assets/venue-wide.webp" width="1942" height="809" alt="" aria-hidden="true">
+<canvas class="energy" width="1944" height="809" aria-hidden="true"></canvas>
+</div>
+<button id="starter" hidden type="button" aria-label="Поднять рубильник и включить свет" aria-pressed="false">
+<canvas class="lever-art" aria-hidden="true"></canvas>
+<span class="hint">Включи меня<small>Потяните вверх ↑</small></span>
+</button>
+</div>
+<div class="wrap intro">
+<div class="location"><i data-icon="pin"></i>Москва и Московская область</div>
+<h1>Аренда <br>генераторов</h1>
+<p>Подберём дизельную станцию <b>от 4 до 440 кВт</b> для мероприятия, стройки или резерва. Доставим, подключим и проверим под нагрузкой.</p>
+<div class="actions"><a href="#catalog" class="btn yellow">Выбрать генератор <i data-icon="arrow"></i></a><button class="btn light" data-calc><i data-icon="calc"></i>Рассчитать цену</button></div>
+</div></section>
+<div class="wrap perks">
+<div><i data-icon="truck"></i><div>Доставка за 24 часа<small>По Москве и области</small></div></div>
+<div><i data-icon="tool"></i><div>Монтаж под ключ<small>Подключим и проверим</small></div></div>
+<div><i data-icon="clock"></i><div>15 моделей<small>От 4 до 440 кВт</small></div></div>
+<div><i data-icon="support"></i><div>Поддержка 24/7<small>На весь срок аренды</small></div></div>
+</div>
+<section class="wrap block" id="catalog">
+<div class="fleet-top"><div class="caption">Парк техники</div><button id="loadVenue" aria-haspopup="dialog" aria-controls="venueModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Осмотреть генератор в 3D</button></div><div class="row"><h2>Генераторы и цены</h2><label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="50 кВт или DCA 75" aria-label="Поиск по мощности или модели"></label></div>
+<p class="catalog-note">Для генераторов на 4 и 8 кВт указана цена за 6 часов. Для станций от 16 кВт оплачиваются смена и каждый час работы двигателя. Откройте карточку, чтобы добавить доставку, вывоз и оператора.</p>
+<div id="filters"></div><div id="grid">
+<article class="card" id="dgu-4" data-kw="4" data-code="" data-hour="0" data-delivery="3500">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/4.jpg" alt="Дизельный генератор 4 кВт">
+<h3>4 кВт</h3><span class="series">Дизельный генератор</span>
+<div class="row"><div><data value="10000">10 000 ₽</data><small>за 6 часов</small></div>
+<button type="button" aria-label="Рассчитать аренду 4 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-8" data-kw="8" data-code="" data-hour="0" data-delivery="3500">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/8.jpg" alt="Дизельный генератор 8 кВт">
+<h3>8 кВт</h3><span class="series">Дизельный генератор</span>
+<div class="row"><div><data value="15000">15 000 ₽</data><small>за 6 часов</small></div>
+<button type="button" aria-label="Рассчитать аренду 8 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-16" data-kw="16" data-code="25S" data-hour="235" data-delivery="7000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/16.jpg" alt="Дизельный генератор 16 кВт DCA 25S">
+<h3>16 кВт</h3><span class="series">DCA 25S</span>
+<div class="row"><div><data value="2600">2 600 ₽</data><small>за смену + 235 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 16 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-20" data-kw="20" data-code="30S" data-hour="235" data-delivery="8000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/20.jpg" alt="Дизельный генератор 20 кВт DCA 30S">
+<h3>20 кВт</h3><span class="series">DCA 30S</span>
+<div class="row"><div><data value="4900">4 900 ₽</data><small>за смену + 235 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 20 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-30" data-kw="30" data-code="45S" data-hour="235" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/30.jpg" alt="Дизельный генератор 30 кВт DCA 45S">
+<h3>30 кВт</h3><span class="series">DCA 45S</span>
+<div class="row"><div><data value="6500">6 500 ₽</data><small>за смену + 235 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 30 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-40" data-kw="40" data-code="60" data-hour="520" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/40.jpg" alt="Дизельный генератор 40 кВт DCA 60">
+<h3>40 кВт</h3><span class="series">DCA 60</span>
+<div class="row"><div><data value="7000">7 000 ₽</data><small>за смену + 520 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 40 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-50" data-kw="50" data-code="75" data-hour="845" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/50.jpg" alt="Дизельный генератор 50 кВт DCA 75">
+<h3>50 кВт</h3><span class="series">DCA 75</span>
+<div class="row"><div><data value="8000">8 000 ₽</data><small>за смену + 845 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 50 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-64" data-kw="64" data-code="100" data-hour="845" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/64.jpg" alt="Дизельный генератор 64 кВт DCA 100">
+<h3>64 кВт</h3><span class="series">DCA 100</span>
+<div class="row"><div><data value="8500">8 500 ₽</data><small>за смену + 845 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 64 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-80" data-kw="80" data-code="125" data-hour="1150" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/80.jpg" alt="Дизельный генератор 80 кВт DCA 125">
+<h3>80 кВт</h3><span class="series">DCA 125</span>
+<div class="row"><div><data value="9500">9 500 ₽</data><small>за смену + 1 150 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 80 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-100" data-kw="100" data-code="150" data-hour="1150" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/100.jpg" alt="Дизельный генератор 100 кВт DCA 150">
+<h3>100 кВт</h3><span class="series">DCA 150</span>
+<div class="row"><div><data value="11000">11 000 ₽</data><small>за смену + 1 150 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 100 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-160" data-kw="160" data-code="220" data-hour="1885" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/160.jpg" alt="Дизельный генератор 160 кВт DCA 220">
+<h3>160 кВт</h3><span class="series">DCA 220</span>
+<div class="row"><div><data value="13000">13 000 ₽</data><small>за смену + 1 885 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 160 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-216" data-kw="216" data-code="300" data-hour="2450" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/216.jpg" alt="Дизельный генератор 216 кВт DCA 300">
+<h3>216 кВт</h3><span class="series">DCA 300</span>
+<div class="row"><div><data value="14000">14 000 ₽</data><small>за смену + 2 450 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 216 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-280" data-kw="280" data-code="400" data-hour="3570" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/280.jpg" alt="Дизельный генератор 280 кВт DCA 400">
+<h3>280 кВт</h3><span class="series">DCA 400</span>
+<div class="row"><div><data value="16000">16 000 ₽</data><small>за смену + 3 570 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 280 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-360" data-kw="360" data-code="500" data-hour="4800" data-delivery="9000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/360.jpg" alt="Дизельный генератор 360 кВт DCA 500">
+<h3>360 кВт</h3><span class="series">DCA 500</span>
+<div class="row"><div><data value="18000">18 000 ₽</data><small>за смену + 4 800 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 360 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<article class="card" id="dgu-440" data-kw="440" data-code="600" data-hour="7150" data-delivery="35000">
+<img width="600" height="600" loading="lazy" decoding="async" src="assets/440.jpg" alt="Дизельный генератор 440 кВт DCA 600">
+<h3>440 кВт</h3><span class="series">DCA 600</span>
+<div class="row"><div><data value="24000">24 000 ₽</data><small>за смену + 7 150 ₽/машиночас</small></div>
+<button type="button" aria-label="Рассчитать аренду 440 кВт" aria-haspopup="dialog"><i data-icon="up"></i></button></div>
+</article>
+<p id="empty" hidden>Моделей не найдено. <button id="reset">Сбросить фильтры</button></p>
+</div><div id="matches" class="visually-hidden" role="status"></div><button id="more" class="btn light">Показать ещё</button>
+</section>
+<section id="selection" class="sizing">
+<div class="wrap block">
+<div class="caption">Подбор мощности</div>
+<h2>Что будем подключать?</h2>
+<p class="lead">Выберите задачу и посмотрите пример расчёта. В калькуляторе можно заменить примерные нагрузки на данные вашего оборудования.</p>
+<div class="sizing-layout">
+<div class="use-cases">
+<details open name="job" data-loads="6,8,2" data-labels="Звук,Свет,Экран" data-duration="6">
+<summary>Концерт или фестиваль</summary>
+<p>Сложите потребление звука, света и экранов во время выступления. Если от той же станции работает фудкорт, добавьте его технику. В график включите репетицию и саундчек.</p></details>
+<details name="job" data-loads="18,5,9" data-labels="Инструмент,Освещение,Бытовки" data-duration="8">
+<summary>Строительная площадка</summary>
+<p>Укажите, какие инструменты работают одновременно, сколько бытовок нужно запитать и есть ли насосы или компрессоры. Для двигателей инженер отдельно проверит пусковые токи.</p></details>
+<details name="job" data-loads="3,4,5" data-labels="Камеры,Мониторы,Свет" data-duration="8">
+<summary>Съёмка на выезде</summary>
+<p>Для съёмочной группы важны расстояние до микрофонов и длина кабельной трассы. Пришлите план площадки, список приборов и время первой смены.</p></details>
+<details name="job" data-loads="4,2,2" data-labels="Холодильники,Свет,Связь" data-duration="4">
+<summary>Резервное питание</summary>
+<p>Отметьте оборудование, которое должно работать при отключении сети, и допустимый перерыв. Заранее обсудим с вашим электриком схему подключения и порядок переключения.</p></details>
+</div>
+<div class="example">
+<div class="caption">Пример на одну смену</div>
+<div id="loadLines">Звук 6 кВт, свет 8 кВт и экран 2 кВт</div>
+<p id="sizingMath">16 кВт + 25% запаса = 20 кВт</p>
+<div class="example-result" aria-live="polite"><b id="rating">20 кВт</b><span id="examplePrice">6 310 ₽</span></div>
+<p id="breakdown">4 900 ₽ за смену + 6 ч × 235 ₽</p>
+<small>Без доставки, топлива и оператора. Запас 25% взят для примера. Инженер уточнит модель по фазам и пусковым токам.</small>
+<button class="btn yellow" id="editEstimate">Изменить расчёт <i data-icon="arrow"></i></button>
+</div></div>
+</div></section>
+<section id="service"><div class="wrap block"><div class="delivery">
+<div class="caption">Работа на площадке</div><h2>Доставка <br>и подключение</h2>
+<div class="steps"><article><strong>01</strong><h3>Подбираем станцию</h3>По списку оборудования подберём дизельную генераторную установку (ДГУ). Согласуем время запуска и сколько часов станция будет работать.</article><article><strong>02</strong><h3>Доставляем на площадку</h3>Для Москвы и адресов до 10 км за МКАД стоимость обеих поездок можно узнать в калькуляторе. Для остальных адресов Подмосковья рассчитаем маршрут по точке на карте.</article><article><strong>03</strong><h3>Запускаем и проверяем</h3>Подключим оборудование и проверим работу под нагрузкой. По запросу останется оператор. По окончании аренды отключим и вывезем станцию.</article></div>
+<button class="btn yellow" data-calc>Рассчитать аренду <i data-icon="arrow"></i></button></div>
+<figure><img src="assets/hero.webp" loading="lazy" alt="Дизельный генератор у концертной сцены"></figure></div></section>
+<section class="wrap block" id="projects">
+<div class="caption">Проекты Арт Актив</div>
+<h2>Площадки и оборудование</h2>
+<p class="lead">На двух фестивалях задачи у команды были разными. Для выбора генератора важнее список приборов и расстояние между ними, чем число гостей.</p>
+<div class="project-pair">
+<article>
+<img src="assets/berdenko-21_1.webp" alt="Выступление на арочной сцене МедФеста" width="800" height="600" loading="lazy">
+<h3>Сцена на МедФесте</h3>
+<p>Для фестиваля на 500 гостей команда подготовила сцену со звуком и светом. На такой площадке при расчёте мощности важно учитывать момент, когда одновременно работают все приборы.</p>
+<a href="https://www.art-active24.ru/cases/med-fest/" target="_blank" rel="noopener">Посмотреть проект МедФеста <i data-icon="up"></i></a>
+</article>
+<article>
+<img src="assets/keys-14.webp" alt="Ряд открытых шатров на городском фестивале" width="800" height="600" loading="lazy">
+<h3>Шатры на городском фестивале</h3>
+<p>Для 1 230 гостей команда установила тематические павильоны с мастер-классами и интерактивными зонами. Для расчёта электропитания такой площадки нужен план с расстояниями до каждого шатра.</p>
+<a href="https://www.art-active24.ru/cases/festival-gorodskoy/" target="_blank" rel="noopener">Посмотреть проект с шатрами <i data-icon="up"></i></a>
+</article>
+</div></section>
+<section class="wrap block" id="faq"><div><div class="caption">Условия аренды</div><h2>Частые вопросы</h2></div><div class="answers">
+<details><summary>Как выбрать мощность генератора?</summary>Составьте список приборов с потребляемой мощностью в кВт. Отметьте, какие из них включаются одновременно. Для предварительного выбора откройте <a href="#selection">примеры расчётов</a>. Для точного подбора понадобятся данные о пуске и фазах.</details>
+<details><summary>Чем смена отличается от машиночаса?</summary>Смена — базовая ставка аренды. Машиночас — час работы двигателя. Например, для ДГУ на 50 кВт шесть часов работы стоят 5 070 ₽ сверх ставки 8 000 ₽. Итого 13 070 ₽ до дополнительных услуг.</details>
+<details><summary>Что входит в стоимость аренды?</summary>В каталоге указаны тарифы на саму станцию. Доставку с вывозом и работу оператора можно добавить в карточке. До заказа согласуем топливо, длину кабелей и состав монтажных работ.</details>
+<details><summary>Как посчитать доставку за МКАД?</summary>До 10 км за МКАД действует тариф из карточки. Например, у ДГУ на 20 кВт одна поездка стоит 8 000 ₽. С вывозом это 16 000 ₽. Для более дальних адресов сообщите населённый пункт и точку разгрузки.</details>
+<details><summary>Можно ли взять генератор на сутки или на месяц?</summary>Укажите даты и сколько часов в день нужна электроэнергия. Для длительной аренды отдельно согласуем график обслуживания, заправки и работы оператора. Калькулятор показывает одну смену.</details>
+<details><summary>Нужен ли оператор на площадке?</summary>Если на объекте нет специалиста для контроля работы станции, обсудите дежурство оператора. В калькуляторе эта опция стоит 6 500 ₽ за смену.</details>
+<details><summary>Кто предоставляет кабели и распределительные коробки?</summary>Их можно добавить к заказу. Для 4 и 8 кВт в карточке доступен удлинитель, для более мощных станций — силовой кабель и распредкоробка. Сообщите расстояния до точек подключения.</details>
+<details><summary>Что подготовить к доставке?</summary>Пришлите адрес, фото подъезда, размеры ворот и место разгрузки. Укажите ограничения по высоте и весу транспорта, пропускной режим и время доступа на объект.</details>
+<details><summary>Как заказать резервный генератор?</summary>Назовите потребителей, которым нужен резерв, и время автономной работы. Сообщите, есть ли на объекте автоматический ввод резерва. Схему переключения согласуем отдельно.</details>
+<details><summary>Что сообщить для расчёта цены?</summary>Достаточно адреса, даты, времени запуска и перечня техники. Если мощность известна, выберите станцию <a href="#catalog">в каталоге</a> и добавьте нужные услуги.</details></div>
+</section>
+</main>
+<footer id="contacts"><div class="wrap block"><h2>Обсудим вашу площадку?</h2><p class="contact-note">Назовите адрес, даты и оборудование. Поможем выбрать мощность и уточним стоимость аренды.</p><div class="row"><div><a href="tel:+74950326750">+7 (495) 032-67-50</a><small>Арт Актив · ежедневно с 9:00 до 20:00</small></div><button class="btn dark" data-order>Оставить заявку <i data-icon="up"></i></button></div></div></footer>
+<dialog><button class="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
+<dialog id="venueModal" aria-label="Генератор и концертная площадка в 3D">
+ <button class="leave-venue" aria-label="Закрыть 3D-сцену" autofocus>×</button>
+ <div id="venueNotice" role="status">Загружаем площадку…</div>
+ <div class="stage">
+
+<div class="show-status" role="status">Запуск генератора</div><div class="model-tag"><i data-icon="rotate"></i> Вращайте модель</div>
+<canvas id="model" aria-label="Генератор питает свет и экран концертной сцены" tabindex="0"></canvas>
+<div class="controls"><button id="startShow"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><span>Подать питание</span></button><button id="inspect" aria-pressed="false"><span>Осмотреть ДГУ</span></button><button id="explode" aria-controls="parts" aria-expanded="false"><i data-icon="layers"></i><span>Разобрать</span></button><button id="rotate" title="Повернуть на 90°" aria-label="Повернуть на 90°"><i data-icon="rotate"></i></button><button id="homeView" aria-label="Исходный ракурс" title="Исходный ракурс"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4m0 5h5M3 9a9 9 0 1 1 0 6"/></svg></button></div>
+<div id="parts" hidden><button>Корпус</button><button>Двигатель</button><button>Альтернатор</button><button>Радиатор</button><button>Рама</button></div>
+<div id="explain" aria-live="polite" hidden></div></div></dialog></body></html>
+
+
+
