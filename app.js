@@ -78,7 +78,7 @@ $('#grid').onclick=e=>{
  const m=fleet.find(item=>item.kw===+card.dataset.kw)
  productCard(m)
 }
-// Дополнительные опции из конфигураторов Арт Актив. Цены хранятся локально.
+// Дополнительные опции. Цены хранятся локально.
 const accessories={
  fuel:['Дизельное топливо',75,'л'],
  lead:['Удлинитель',270],
@@ -248,7 +248,7 @@ function calculator(initial=fleet[6],options={}){
  <label><input id="ship" type="checkbox">Доставка до 10 км за МКАД и вывоз</label>
  <label><input id="staff" type="checkbox">Оператор на смену</label>
  <div id="calcExtras"></div><div class="total" id="sum" aria-live="polite"></div>
- <small>Предварительный расчёт по тарифам Арт Актив. Условия смены и комплектацию подтвердит менеджер.</small>
+ <small>Расчёт предварительный. Условия смены и комплектацию подтвердит менеджер.</small>
  <button class="btn yellow" id="next">Подготовить заявку</button>`)
  $('#hours').value=options.hours||6
  $('#ship').checked=!!options.ship
@@ -332,33 +332,3 @@ function order(quote='',back){
 dialog.onclose=()=>{content.oninput=null;content.replaceChildren()}
 document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>calculator())
 document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>order())
-
-const venueModal=$('#venueModal')
-const venueNotice=$('#venueNotice')
-let venueReady
-function loadSceneScript(src){
- return new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
-  script.src=src
-  script.onload=resolve
-  script.onerror=reject
-  document.head.append(script)
- })
-}
-$('#loadVenue').onclick=async()=>{
- venueModal.showModal()
- if(!venueReady){
-  venueReady=(async()=>{
-   for(const src of ['assets/three.min.js','venue.js','engine.js'])await loadSceneScript(src)
-   if(!venueModal.querySelector('#model'))throw new Error('WebGL')
-   venueModal.classList.add('loaded')
-   venueModal.querySelector('#inspect').click()
-   venueNotice.hidden=true
-  })()
- }
- try{await venueReady}catch{
-  venueNotice.textContent='Не удалось открыть 3D-сцену. Закройте окно, чтобы вернуться в каталог.'
- }
-}
-venueModal.querySelector('.leave-venue').onclick=()=>venueModal.close()
-venueModal.onclick=e=>{if(e.target===venueModal)venueModal.close()}

@@ -25,7 +25,7 @@
   ],
   "provider": {
     "@type": "Organization",
-    "name": "Арт Актив",
+    "name": "Генпрокат",
     "telephone": "+74950326750"
   }
 }
@@ -34,7 +34,7 @@
 <link rel="preload" href="assets/venue-dark.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/oswald.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script defer src="energy.js"></script><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css?v=1221b"><script defer src="energy.js"></script><script defer src="app.js?v=1221b"></script></head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 46 46"><rect width="46" height="46" rx="7" fill="#ffca16"/><path fill="#141619" d="M24 6 9 26h12l-3 14 19-23H25l5-11Z"/></svg>ГенПрокат</a>
@@ -70,7 +70,7 @@
 <div><i data-icon="support"></i><div>Поддержка 24/7<small>На весь срок аренды</small></div></div>
 </div>
 <section class="wrap block" id="catalog">
-<div class="fleet-top"><div class="caption">Парк техники</div><button id="loadVenue" aria-haspopup="dialog" aria-controls="venueModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Осмотреть генератор в 3D</button></div><div class="row"><h2>Генераторы и цены</h2><label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="50 кВт или DCA 75" aria-label="Поиск по мощности или модели"></label></div>
+<div class="fleet-top"><div class="caption">Парк техники</div></div><div class="row"><h2>Генераторы и цены</h2><label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="50 кВт или DCA 75" aria-label="Поиск по мощности или модели"></label></div>
 <p class="catalog-note">Для генераторов на 4 и 8 кВт указана цена за 6 часов. Для станций от 16 кВт оплачиваются смена и каждый час работы двигателя. Откройте карточку, чтобы добавить доставку, вывоз и оператора.</p>
 <div id="filters"></div><div id="grid">
 <article class="card" id="dgu-4" data-kw="4" data-code="" data-hour="0" data-delivery="3500">
@@ -201,26 +201,9 @@
 <div class="steps"><article><strong>01</strong><h3>Подбираем станцию</h3>По списку оборудования подберём дизельную генераторную установку (ДГУ). Согласуем время запуска и сколько часов станция будет работать.</article><article><strong>02</strong><h3>Доставляем на площадку</h3>Для Москвы и адресов до 10 км за МКАД стоимость обеих поездок можно узнать в калькуляторе. Для остальных адресов Подмосковья рассчитаем маршрут по точке на карте.</article><article><strong>03</strong><h3>Запускаем и проверяем</h3>Подключим оборудование и проверим работу под нагрузкой. По запросу останется оператор. По окончании аренды отключим и вывезем станцию.</article></div>
 <button class="btn yellow" data-calc>Рассчитать аренду <i data-icon="arrow"></i></button></div>
 <figure><img src="assets/hero.webp" loading="lazy" alt="Дизельный генератор у концертной сцены"></figure></div></section>
-<section class="wrap block" id="projects">
-<div class="caption">Проекты Арт Актив</div>
-<h2>Площадки и оборудование</h2>
-<p class="lead">На двух фестивалях задачи у команды были разными. Для выбора генератора важнее список приборов и расстояние между ними, чем число гостей.</p>
-<div class="project-pair">
-<article>
-<img src="assets/berdenko-21_1.webp" alt="Выступление на арочной сцене МедФеста" width="800" height="600" loading="lazy">
-<h3>Сцена на МедФесте</h3>
-<p>Для фестиваля на 500 гостей команда подготовила сцену со звуком и светом. На такой площадке при расчёте мощности важно учитывать момент, когда одновременно работают все приборы.</p>
-<a href="https://www.art-active24.ru/cases/med-fest/" target="_blank" rel="noopener">Посмотреть проект МедФеста <i data-icon="up"></i></a>
-</article>
-<article>
-<img src="assets/keys-14.webp" alt="Ряд открытых шатров на городском фестивале" width="800" height="600" loading="lazy">
-<h3>Шатры на городском фестивале</h3>
-<p>Для 1 230 гостей команда установила тематические павильоны с мастер-классами и интерактивными зонами. Для расчёта электропитания такой площадки нужен план с расстояниями до каждого шатра.</p>
-<a href="https://www.art-active24.ru/cases/festival-gorodskoy/" target="_blank" rel="noopener">Посмотреть проект с шатрами <i data-icon="up"></i></a>
-</article>
-</div></section>
+
 <section class="wrap block" id="faq"><div><div class="caption">Условия аренды</div><h2>Частые вопросы</h2></div><div class="answers">
-<details><summary>Как выбрать мощность генератора?</summary>Составьте список приборов с потребляемой мощностью в кВт. Отметьте, какие из них включаются одновременно. Для предварительного выбора откройте <a href="#selection">примеры расчётов</a>. Для точного подбора понадобятся данные о пуске и фазах.</details>
+<details><summary>Как выбрать мощность генератора?</summary>Составьте список приборов с потребляемой мощностью в кВт. Отметьте, какие из них включаются одновременно. Для предварительного выбора откройте <a href="#selection" aria-label="примеры расчётов">примеры расчётов</a>. Для точного подбора понадобятся данные о пуске и фазах.</details>
 <details><summary>Чем смена отличается от машиночаса?</summary>Смена — базовая ставка аренды. Машиночас — час работы двигателя. Например, для ДГУ на 50 кВт шесть часов работы стоят 5 070 ₽ сверх ставки 8 000 ₽. Итого 13 070 ₽ до дополнительных услуг.</details>
 <details><summary>Что входит в стоимость аренды?</summary>В каталоге указаны тарифы на саму станцию. Доставку с вывозом и работу оператора можно добавить в карточке. До заказа согласуем топливо, длину кабелей и состав монтажных работ.</details>
 <details><summary>Как посчитать доставку за МКАД?</summary>До 10 км за МКАД действует тариф из карточки. Например, у ДГУ на 20 кВт одна поездка стоит 8 000 ₽. С вывозом это 16 000 ₽. Для более дальних адресов сообщите населённый пункт и точку разгрузки.</details>
@@ -229,21 +212,12 @@
 <details><summary>Кто предоставляет кабели и распределительные коробки?</summary>Их можно добавить к заказу. Для 4 и 8 кВт в карточке доступен удлинитель, для более мощных станций — силовой кабель и распредкоробка. Сообщите расстояния до точек подключения.</details>
 <details><summary>Что подготовить к доставке?</summary>Пришлите адрес, фото подъезда, размеры ворот и место разгрузки. Укажите ограничения по высоте и весу транспорта, пропускной режим и время доступа на объект.</details>
 <details><summary>Как заказать резервный генератор?</summary>Назовите потребителей, которым нужен резерв, и время автономной работы. Сообщите, есть ли на объекте автоматический ввод резерва. Схему переключения согласуем отдельно.</details>
-<details><summary>Что сообщить для расчёта цены?</summary>Достаточно адреса, даты, времени запуска и перечня техники. Если мощность известна, выберите станцию <a href="#catalog">в каталоге</a> и добавьте нужные услуги.</details></div>
+<details><summary>Что сообщить для расчёта цены?</summary>Достаточно адреса, даты, времени запуска и перечня техники. Если мощность известна, выберите станцию <a href="#catalog" aria-label="в каталоге">в каталоге</a> и добавьте нужные услуги.</details></div>
 </section>
 </main>
-<footer id="contacts"><div class="wrap block"><h2>Обсудим вашу площадку?</h2><p class="contact-note">Назовите адрес, даты и оборудование. Поможем выбрать мощность и уточним стоимость аренды.</p><div class="row"><div><a href="tel:+74950326750">+7 (495) 032-67-50</a><small>Арт Актив · ежедневно с 9:00 до 20:00</small></div><button class="btn dark" data-order>Оставить заявку <i data-icon="up"></i></button></div></div></footer>
+<footer id="contacts"><div class="wrap block"><h2>Обсудим вашу площадку?</h2><p class="contact-note">Назовите адрес, даты и оборудование. Поможем выбрать мощность и уточним стоимость аренды.</p><div class="row"><div><a href="tel:+74950326750">+7 (495) 032-67-50</a><small>Ежедневно с 9:00 до 20:00</small></div><button class="btn dark" data-order>Оставить заявку <i data-icon="up"></i></button></div></div></footer>
 <dialog><button class="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
-<dialog id="venueModal" aria-label="Генератор и концертная площадка в 3D">
- <button class="leave-venue" aria-label="Закрыть 3D-сцену" autofocus>×</button>
- <div id="venueNotice" role="status">Загружаем площадку…</div>
- <div class="stage">
-
-<div class="show-status" role="status">Запуск генератора</div><div class="model-tag"><i data-icon="rotate"></i> Вращайте модель</div>
-<canvas id="model" aria-label="Генератор питает свет и экран концертной сцены" tabindex="0"></canvas>
-<div class="controls"><button id="startShow"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><span>Подать питание</span></button><button id="inspect" aria-pressed="false"><span>Осмотреть ДГУ</span></button><button id="explode" aria-controls="parts" aria-expanded="false"><i data-icon="layers"></i><span>Разобрать</span></button><button id="rotate" title="Повернуть на 90°" aria-label="Повернуть на 90°"><i data-icon="rotate"></i></button><button id="homeView" aria-label="Исходный ракурс" title="Исходный ракурс"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4m0 5h5M3 9a9 9 0 1 1 0 6"/></svg></button></div>
-<div id="parts" hidden><button>Корпус</button><button>Двигатель</button><button>Альтернатор</button><button>Радиатор</button><button>Рама</button></div>
-<div id="explain" aria-live="polite" hidden></div></div></dialog></body></html>
+</body></html>
 
 
 

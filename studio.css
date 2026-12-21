@@ -317,17 +317,6 @@ dialog .addons[open] summary{margin-bottom:6px}
 .hero .intro{position:relative;padding-block:clamp(72px,6.6vw,112px)}
 .hero h1{font-size:clamp(54px,6.64vw,110px)}
 .hero .intro p{max-width:min(23.5em,36vw);text-wrap:pretty}
-#venueModal{box-sizing:border-box;width:min(1050px,96vw);max-width:96vw;height:min(840px,92dvh,85vw);max-height:92dvh;padding:0;color:white;overflow:hidden;background:radial-gradient(ellipse at 60% 48%,#303442,#101317 74%)}
-#venueModal .stage{position:absolute;inset:0;order:initial;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-#venueModal.loaded .stage{opacity:1;pointer-events:auto}
-#venueModal:not(.loaded) .controls{visibility:hidden}
-#venueModal .model-tag{right:12%}
-#venueModal .controls{bottom:4%}
-#venueModal .show-status{top:5%}
-#venueModal .leave-venue{position:absolute;right:15px;top:15px;z-index:5;height:44px;width:44px;background:#292e34;border:1px solid #ffffff35;font:28px/1 Arial;border-radius:50%}
-#venueModal button:focus-visible{outline:2px solid #ffcc33;outline-offset:1px}
-#venueNotice{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;width:min(75%,360px)}
-#venueModal .leave-venue:hover{border-color:var(--gold)}
 @media(min-width:1031px) and (max-width:1250px){.hero .intro{padding-block:58px}.hero .actions .btn{font-size:14px;padding-inline:15px}.hero .intro p{font-size:16px}}
 @media(min-width:761px) and (max-width:1030px){
  .hero .intro{padding-block:49px}.hero .intro p{font-size:16px;max-width:38vw}
@@ -336,27 +325,18 @@ dialog .addons[open] summary{margin-bottom:6px}
  .hero .intro{padding:31px 0 0}
  .hero .intro p{max-width:460px}
  .hero h1{font-size:min(14.55vw,84px)}
- #venueModal{height:min(88dvh,132vw)}
- #venueModal .leave-venue{top:9px;right:9px;width:38px;height:38px}
- #venueModal .controls{bottom:3%}
- #venueModal #parts{top:12%}
- #venueModal #explain{top:20%}
- #venueModal .model-tag{right:auto;left:6%}
 }
-@media(max-height:500px) and (orientation:landscape){#venueModal .controls{bottom:1%}#venueModal .model-tag{display:none}#venueModal #parts{top:2%}#venueModal #explain{top:12%}}
 
 
-#loadVenue svg{width:20px;height:20px;flex-shrink:0}
 .fleet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
 .fleet-top .caption{margin-bottom:0}
-#loadVenue{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:750;font-size:14px;border:1px solid #cccdc7;border-radius:6px}
-#loadVenue:hover{background:#ffcb27;border-color:transparent}
+
 @media(max-width:760px){
  .fleet-top{margin-bottom:10px}
- #loadVenue{font-size:12px;padding:0 9px;gap:5px}
+ 
  .fleet-top .caption{line-height:1.35}
 }
-@media(max-width:375px){.fleet-top .caption:before{display:none}#loadVenue{font-size:11px}}
+@media(max-width:375px){.fleet-top .caption:before{display:none}}
 
 
 
@@ -429,8 +409,8 @@ dialog .addons[open] summary{margin-bottom:6px}
 .exposure .lamps{opacity:0;transition:opacity .28s ease-out;mask-image:radial-gradient(ellipse 10% 23% at 65.5% 14%,black 42%,transparent),radial-gradient(ellipse 5% 11% at 77% 35%,black 45%,transparent),radial-gradient(ellipse 5% 25% at 77% 76%,black 42%,transparent)}
 .sizing{background:#e8e9e4}
 .lead,.contact-note{line-height:1.55;max-width:70ch;margin:18px 0 0}
-.lead,.use-cases p,.project-pair p{color:#454b50}
-.sizing-layout,.project-pair{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:38px}
+.lead,.use-cases p{color:#454b50}
+.sizing-layout{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:38px}
 .use-cases details{border-color:#b8bdb8}
 .use-cases details:first-child{border-top:1px solid #b8bdb8}
 .use-cases summary{font-size:clamp(19px,1.65vw,27px)}
@@ -445,20 +425,13 @@ dialog .addons[open] summary{margin-bottom:6px}
 .example-result{font:520 clamp(30px,3.2vw,56px)/1.2 Oswald}
 .example small,#breakdown{color:#c6cacf;line-height:1.55;margin-top:12px}
 #editEstimate{margin-top:22px;min-height:50px}
-.project-pair{gap:26px}
-.project-pair img{width:100%;aspect-ratio:16/10;object-fit:cover;height:auto;display:block;border-radius:6px}
-.project-pair h3{margin:22px 0 10px;font-size:clamp(22px,2vw,32px)}
-.project-pair p{line-height:1.55;max-width:60ch}
-.project-pair a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:800;margin-top:10px}
-.project-pair a:hover,.answers a{text-decoration:underline;text-underline-offset:4px}
-#projects{border-bottom:1px solid var(--line)}
+.answers a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){
- .sizing-layout,.project-pair{grid-template-columns:1fr;gap:24px;margin-top:25px}
+ .sizing-layout{grid-template-columns:1fr;gap:24px;margin-top:25px}
  .use-cases details{padding:16px 0}
  .use-cases summary{font-size:18px}
- .use-cases p,.lead,.project-pair p{font-size:15px}
+ .use-cases p,.lead{font-size:15px}
  .example{padding:22px 18px}
  #editEstimate{width:100%}
- .project-pair h3{margin-top:13px}
 }
 
