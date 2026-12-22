@@ -454,3 +454,29 @@ dialog .addons[open] summary{margin-bottom:6px}
  @keyframes arc-current{0%{stroke-dashoffset:29;opacity:0}10%,31%{opacity:1}40%,100%{stroke-dashoffset:-129;opacity:0}}
  @keyframes arc-drop{0%,30%,65%,100%{transform:translateY(0)}44%{transform:translateY(5px);stroke:white;filter:drop-shadow(0 0 3px #42caff)}}
 }
+
+.bar .brand{font-size:clamp(18px,1.55vw,28px);white-space:nowrap;gap:8px;letter-spacing:-.055em;color:white}
+.brand b{color:var(--gold);font-weight:inherit}
+.brand span span{font-size:.76em;letter-spacing:-.035em}
+.bar .brand svg{flex:none;width:1.75em}
+.bar .phone{white-space:nowrap}
+@media(min-width:1031px) and (max-width:1320px){
+ .bar nav{gap:1.15vw;font-size:13px}
+ .bar .btn{font-size:13px;padding:0 12px}
+}
+@media(max-width:550px){
+ .bar .brand{font-size:clamp(13px,3.8vw,18px);gap:5px}
+ .bar .phone{font-size:clamp(11px,3.25vw,14px)}
+}
+
+@media(min-width:1031px) and (max-width:1130px){
+ .bar.wrap{width:96%}
+ .bar .brand{font-size:16px}
+ .bar nav{gap:10px}
+ .bar .btn{padding:0 9px;gap:6px}
+}
+@media(max-width:365px){
+ .bar .brand{font-size:14px;line-height:1.04}
+ .bar .brand svg{width:2em}
+ .brand b::before{display:block;content:""}
+}
