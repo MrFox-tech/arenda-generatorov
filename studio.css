@@ -492,3 +492,6 @@ dialog .addons[open] summary{margin-bottom:6px}
 .rental-request button:disabled{opacity:.7;cursor:default}
 .rental-request input:not([type=checkbox]):focus-visible,.rental-request textarea:focus-visible{outline:2px solid #d59b00;outline-offset:1px}
 .rental-request input:-webkit-autofill{box-shadow:0 0 0 50px #fff9dd inset;-webkit-text-fill-color:#181a1b}
+
+/* Keep the page width when a modal locks scrolling. */
+html{scrollbar-gutter:stable}
