@@ -322,23 +322,27 @@ function loadCaptcha(){
 function order(quote='',back){
  track('request_open')
  content.oninput=null
- const live=['arenda-generatorov.ru','www.arenda-generatorov.ru'].includes(location.hostname)
  const call='<a href="tel:+74959844604">+7 (495) 984-46-04</a>'
+ if(!['arenda-generatorov.ru','www.arenda-generatorov.ru'].includes(location.hostname)){
+  show('<h3>Заявка на аренду</h3>'+
+   '<p>Назовите дату и адрес, расскажите, что нужно подключить. Подберём генератор и уточним стоимость аренды.</p>'+
+   '<a class="btn yellow" href="tel:+74959844604" aria-label="Позвонить по номеру +7 (495) 984-46-04">+7 (495) 984-46-04 <i>'+icon('up')+'</i></a>'+
+   '<small>Ежедневно с 9:00 до 20:00 по Москве</small>')
+  return
+ }
  show('<h3>Заявка на аренду</h3>'+(quote?'<div class="total"></div><button id="back">← Изменить расчёт</button>':'')+
   '<form class="rental-request" method="post" action="rental.php">'+
   '<label>Ваше имя<input name="name" autocomplete="name" required maxlength="70"></label>'+
   '<label>Телефон<input type="tel" inputmode="tel" autocomplete="tel" name="phone" placeholder="+7 (___) ___-__-__" required maxlength="24"></label>'+
   '<label>Дата, адрес и пожелания<textarea name="comment" rows="3" maxlength="700"></textarea></label>'+
   '<input type="hidden" name="name2" value="">'+
-  (live?'<label class="approval"><input name="consent" type="checkbox" value="1" required><span>Даю согласие на <a target="_blank" rel="noopener">обработку персональных данных</a></span></label><div class="captcha-box"></div>':
-   '<small>Демо-версия. Данные не отправляются. Для заказа позвоните по номеру '+call+'.</small>')+
+  '<label class="approval"><input name="consent" type="checkbox" value="1" required><span>Даю согласие на <a target="_blank" rel="noopener">обработку персональных данных</a></span></label><div class="captcha-box"></div>'+
   '<div role="status" aria-live="polite"></div><button class="btn yellow" type="submit" disabled></button></form>')
  const form=content.querySelector('form'),{phone,name}=form.elements
  const status=form.querySelector('[role=status]'),submit=form.querySelector('button')
- const idle=live?'Отправить заявку':'Проверить данные'
+ const idle='Отправить заявку'
  let widget,token='',busy=false
  submit.textContent=idle
- submit.disabled=live
  disposeRequest=()=>{
   if(widget!==undefined)window.smartCaptcha.destroy(widget)
   disposeRequest=null
@@ -360,7 +364,7 @@ function order(quote='',back){
  function unavailable(){
   status.innerHTML='Отправка недоступна. Позвоните по номеру '+call+'.'
  }
- if(live)fetch('rental.php',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(async config=>{
+ fetch('rental.php',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(async config=>{
   if(!config.sitekey||!config.consent)throw Error()
   form.querySelector('.approval a').href=config.consent
   await loadCaptcha()
@@ -375,7 +379,6 @@ function order(quote='',back){
   name.setCustomValidity(name.value.trim()?'':'Введите имя')
   phone.setCustomValidity(/^7\d{10}$/.test(digits)&&!/[^\d\s()+-]/.test(phone.value)?'':'Введите номер в формате +7 (___) ___-__-__')
   if(!form.reportValidity())return
-  if(!live){status.textContent='Поля заполнены правильно. Заявка не отправлена.';return}
   if(!token){status.textContent='Подтвердите, что вы не робот.';return}
   const body=new URLSearchParams(new FormData(form))
   body.set('phone','+'+digits)
