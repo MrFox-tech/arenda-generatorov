@@ -167,7 +167,7 @@ function productCard(m){
   <label class="extra"><input type="checkbox" id="technician"><span>Оператор на смену</span><b>+ ${money(operatorFee)}</b></label>
   <div id="cardExtras"></div><div class="estimate"><span>Итого</span><output id="cardAmount" aria-live="polite"></output></div>
   <small>Предварительная стоимость с выбранными опциями.</small>
-  <button class="btn yellow" id="price">Перейти к расчёту <i>${icon('arrow')}</i></button>
+  <!-- <button class="btn yellow" id="price">Перейти к расчёту <i>${icon('arrow')}</i></button> -->
  </div></div>`,true)
  const qty={}
  let hours=m.hour?6:0
@@ -198,7 +198,7 @@ function productCard(m){
   zoom.setAttribute('aria-pressed',String(large))
   zoom.setAttribute('aria-label',large?'Уменьшить фото':'Увеличить фото')
  }
- $('#price').onclick=()=>calculator(m,{hours,ship:ship.checked,staff:staff.checked,qty})
+ $('#price')?.addEventListener('click',()=>calculator(m,{hours,ship:ship.checked,staff:staff.checked,qty}))
 }
 const reserve=1.25
 function sizeFor(loads){
@@ -222,10 +222,10 @@ function displayExample(item){
  $('#rating').textContent=auto.kw+' кВт'
  $('#examplePrice').textContent=money(rentalCost(auto,hours,false,false))
  $('#breakdown').textContent=money(auto.price)+' за смену + '+hours+' ч × '+money(auto.hour)
- $('#editEstimate').onclick=()=>{
+ $('#editEstimate')?.addEventListener('click',()=>{
   track('example_calc')
   calculator(auto,{hours,loads,labels})
- }
+ })
 }
 for(const task of tasks){
  task.addEventListener('toggle',()=>{
@@ -307,29 +307,109 @@ function calculator(initial=fleet[6],options={}){
   })
  }
 }
+let captchaLoader,disposeRequest
+function loadCaptcha(){
+ if(window.smartCaptcha)return Promise.resolve()
+ if(!captchaLoader)captchaLoader=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='https://smartcaptcha.yandexcloud.net/captcha.js'
+  script.onload=()=>window.smartCaptcha?resolve():reject()
+  script.onerror=reject
+  document.head.append(script)
+ }).catch(error=>{captchaLoader=null;throw error})
+ return captchaLoader
+}
 function order(quote='',back){
- track('draft_start')
+ track('request_open')
  content.oninput=null
- show(`<h3>Заявка на аренду</h3>${quote?'<div class="total">'+quote+'</div><button id="back">← Изменить расчёт</button>':''}
- <form><label>Ваше имя<input name="person" autocomplete="name" required maxlength="70" pattern=".*\\S.*"></label>
- <label>Телефон<input type="tel" autocomplete="tel" name="phone" placeholder="+7 (___) ___-__-__" required maxlength="22"></label>
- <label>Дата, адрес и пожелания<textarea name="comment" rows="2" maxlength="700"></textarea></label>
- <small>Демо-версия. Вы сможете скопировать расчёт. Данные не отправляются менеджеру.</small>
- <button class="btn yellow">Сформировать черновик</button></form>`)
- if(back)$('#back').onclick=back
- const form=$('form'),phone=form.elements.phone
- phone.oninput=()=>phone.setCustomValidity('')
- form.onsubmit=e=>{
+ const live=['arenda-generatorov.ru','www.arenda-generatorov.ru'].includes(location.hostname)
+ const call='<a href="tel:+74959844604">+7 (495) 984-46-04</a>'
+ show('<h3>Заявка на аренду</h3>'+(quote?'<div class="total"></div><button id="back">← Изменить расчёт</button>':'')+
+  '<form class="rental-request" method="post" action="rental.php">'+
+  '<label>Ваше имя<input name="name" autocomplete="name" required maxlength="70"></label>'+
+  '<label>Телефон<input type="tel" inputmode="tel" autocomplete="tel" name="phone" placeholder="+7 (___) ___-__-__" required maxlength="24"></label>'+
+  '<label>Дата, адрес и пожелания<textarea name="comment" rows="3" maxlength="700"></textarea></label>'+
+  '<input type="hidden" name="name2" value="">'+
+  (live?'<label class="approval"><input name="consent" type="checkbox" value="1" required><span>Даю согласие на <a target="_blank" rel="noopener">обработку персональных данных</a></span></label><div class="captcha-box"></div>':
+   '<small>Демо-версия. Данные не отправляются. Для заказа позвоните по номеру '+call+'.</small>')+
+  '<div role="status" aria-live="polite"></div><button class="btn yellow" type="submit" disabled></button></form>')
+ const form=content.querySelector('form'),{phone,name}=form.elements
+ const status=form.querySelector('[role=status]'),submit=form.querySelector('button')
+ const idle=live?'Отправить заявку':'Проверить данные'
+ let widget,token='',busy=false
+ submit.textContent=idle
+ submit.disabled=live
+ disposeRequest=()=>{
+  if(widget!==undefined)window.smartCaptcha.destroy(widget)
+  disposeRequest=null
+ }
+ if(quote)content.querySelector('.total').textContent=quote
+ if(back)$('#back').onclick=()=>{disposeRequest();back()}
+ name.oninput=()=>name.setCustomValidity('')
+ phone.oninput=e=>{
+  phone.setCustomValidity('')
+  const raw=phone.value
+  if(e.inputType?.startsWith('delete')||phone.selectionStart!==raw.length||/[^\d\s()+-]/.test(raw))return
+  let d=raw.replace(/\D/g,'')
+  if(raw.startsWith('+')&&!raw.startsWith('+7'))return
+  if(d.length===11&&!/^[78]/.test(d))return
+  if(d.length!==10||raw.startsWith('+7'))d=d.replace(/^[78]/,'')
+  if(d.length>10)return
+  phone.value=d?'+7 ('+d.slice(0,3)+(d.length>3?') '+d.slice(3,6):'')+(d.length>6?'-'+d.slice(6,8):'')+(d.length>8?'-'+d.slice(8):''):raw
+ }
+ function unavailable(){
+  status.innerHTML='Отправка недоступна. Позвоните по номеру '+call+'.'
+ }
+ if(live)fetch('rental.php',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(async config=>{
+  if(!config.sitekey||!config.consent)throw Error()
+  form.querySelector('.approval a').href=config.consent
+  await loadCaptcha()
+  if(!form.isConnected)return
+  widget=window.smartCaptcha.render(form.querySelector('.captcha-box'),{sitekey:config.sitekey,callback:value=>{token=value;status.textContent=''}})
+  submit.disabled=false
+ }).catch(unavailable)
+ form.onsubmit=async e=>{
   e.preventDefault()
-  if(!/^[78]\d{10}$/.test(phone.value.replace(/\D/g,''))||/[^+0-9() -]/.test(phone.value)){phone.setCustomValidity('Введите российский номер с 7 или 8, всего 11 цифр');phone.reportValidity();return}
-  const draft=[quote,form.elements.person.value,phone.value,form.elements.comment.value].filter(Boolean).join('\n')
-  track('draft_ready')
-  show('<h3>Черновик готов</h3><small>Демо · заявка не отправлена</small><div class="total"></div><button id="copy" class="btn yellow">Копировать заявку</button>')
-  $('.total').textContent=draft
-  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(draft);$('#copy').textContent='Скопировано'}catch{$('#copy').textContent='Выделите текст выше вручную'}}
+  if(busy||submit.disabled)return
+  const digits=phone.value.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7')
+  name.setCustomValidity(name.value.trim()?'':'Введите имя')
+  phone.setCustomValidity(/^7\d{10}$/.test(digits)&&!/[^\d\s()+-]/.test(phone.value)?'':'Введите номер в формате +7 (___) ___-__-__')
+  if(!form.reportValidity())return
+  if(!live){status.textContent='Поля заполнены правильно. Заявка не отправлена.';return}
+  if(!token){status.textContent='Подтвердите, что вы не робот.';return}
+  const body=new URLSearchParams(new FormData(form))
+  body.set('phone','+'+digits)
+  body.set('smart-token',token)
+  body.set('quote',quote)
+  busy=submit.disabled=true
+  submit.textContent='Отправляем…'
+  status.textContent=''
+  try{
+   const response=await fetch('rental.php',{method:'POST',body,signal:AbortSignal.timeout(22000)})
+   const result=await response.json()
+   if(!form.isConnected)return
+   if(response.ok&&result.status==='accepted'){
+    track('request_accepted')
+    disposeRequest()
+    show('<h3>Заявка принята</h3><p>Свяжемся с вами по указанному телефону, чтобы уточнить детали аренды.</p>')
+    return
+   }
+   if(result.status==='invalid'||result.status==='captcha'){
+    status.textContent='Проверьте данные и пройдите проверку ещё раз.'
+    token=''
+    window.smartCaptcha.reset(widget)
+    busy=submit.disabled=false
+    submit.textContent=idle
+    return
+   }
+   throw Error()
+  }catch{
+   status.innerHTML='Не удалось подтвердить приём заявки. Уточните по телефону '+call+'.'
+   submit.textContent='Отправка не подтверждена'
+  }
  }
 }
-dialog.onclose=()=>{content.oninput=null;content.replaceChildren()}
+dialog.onclose=()=>{disposeRequest?.();content.oninput=null;content.replaceChildren()}
 document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{
  calculator()
  if(b.hasAttribute('data-sizing'))$('#helper').open=true

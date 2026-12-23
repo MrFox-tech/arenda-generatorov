@@ -480,3 +480,15 @@ dialog .addons[open] summary{margin-bottom:6px}
  .bar .brand svg{width:2em}
  .brand b::before{display:block;content:""}
 }
+
+.mobile-request{display:none}
+@media(max-width:760px){nav.show .mobile-request{display:block;color:var(--gold);font-weight:750;padding-block:10px}}
+.rental-request .approval{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:500;line-height:1.45}
+.rental-request .approval input{margin:1px 0;flex:none;width:18px;height:18px;accent-color:#191b1d}
+.rental-request a{text-decoration:underline;text-underline-offset:3px}
+.rental-request a[href^="tel"]{white-space:nowrap;color:#151719;font-weight:750}
+.rental-request [role=status]:not(:empty){margin-top:14px;font-size:14px;line-height:1.45}
+.rental-request textarea{resize:vertical;min-height:84px}
+.rental-request button:disabled{opacity:.7;cursor:default}
+.rental-request input:not([type=checkbox]):focus-visible,.rental-request textarea:focus-visible{outline:2px solid #d59b00;outline-offset:1px}
+.rental-request input:-webkit-autofill{box-shadow:0 0 0 50px #fff9dd inset;-webkit-text-fill-color:#181a1b}
